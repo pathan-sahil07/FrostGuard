@@ -74,3 +74,7 @@ Expect statusCode 200 and a JSON string body with ids B,C, points 140, value 550
 See [demo and submission](DEMO.md).
 
 The direct Documents mount timed out here. The helper copies just the built Lambda bundle to a unique /private/tmp directory and runs SAM against that template. It leaves the temporary copy for inspection. Once the runtime image is cached, run `sh invoke-local.sh --skip-pull-image` as verified on this Mac. [Captured response](sam-response.json) is from local SAM, request d95ba73f-3934-4c35-bf42-1dc4a6ad5d48.
+
+## License
+
+FrostGuard is licensed under the [MIT License](LICENSE).
