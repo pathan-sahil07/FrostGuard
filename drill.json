@@ -1,0 +1,60 @@
+{
+  "demo": true,
+  "now": 1797505200,
+  "deadline": 1797507000,
+  "buffer": 0,
+  "crew": 2,
+  "sheets": 4,
+  "weights": {
+    "low": 1,
+    "medium": 2,
+    "high": 3
+  },
+  "done": [],
+  "beds": [
+    {
+      "id": "A",
+      "name": "Bed A",
+      "crop": "Tomato",
+      "stage": "Seedling",
+      "value": 40000,
+      "risk": "high",
+      "sheets": 3,
+      "minutes": 25,
+      "priority": 1
+    },
+    {
+      "id": "B",
+      "name": "Bed B",
+      "crop": "Chilli",
+      "stage": "Seedling",
+      "value": 30000,
+      "risk": "high",
+      "sheets": 2,
+      "minutes": 15,
+      "priority": 1
+    },
+    {
+      "id": "C",
+      "name": "Bed C",
+      "crop": "Brinjal",
+      "stage": "Seedling",
+      "value": 25000,
+      "risk": "medium",
+      "sheets": 2,
+      "minutes": 15,
+      "priority": 1
+    },
+    {
+      "id": "D",
+      "name": "Bed D",
+      "crop": "Cabbage",
+      "stage": "Seedling",
+      "value": 15000,
+      "risk": "low",
+      "sheets": 1,
+      "minutes": 10,
+      "priority": 1
+    }
+  ]
+}

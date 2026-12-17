@@ -1,0 +1,138 @@
+@import "tailwindcss";
+body {
+  background: #f7f5ea;
+  color: #163e32;
+  font: 17px/1.5 system-ui;
+}
+main {
+  max-width: 720px;
+  padding: 16px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22px;
+  border-bottom: 1px solid #ccd5c7;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+header button {
+  width: auto;
+  font-size: 16px;
+}
+h1,
+h2 {
+  font: bold 36px/1.1 Georgia;
+  margin: 14px 0;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: 24px;
+}
+section,
+aside {
+  background: #fffef8;
+  border: 1px solid #d6dfd1;
+  border-radius: 22px;
+  padding: 18px;
+  margin: 14px 0;
+}
+.hero {
+  background: #103f32;
+  color: #fffef4;
+}
+button,
+input,
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  color: #143f34;
+  border: 1px solid #779889;
+  padding: 11px;
+  border-radius: 12px;
+  margin: 6px 0;
+  min-height: 48px;
+}
+button,
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+button:hover {
+  background: #d8eed4;
+}
+button:disabled {
+  opacity: 0.55;
+}
+.primary {
+  background: #16563e;
+  color: white;
+  margin-top: 16px;
+}
+.primary:hover {
+  background: #287251;
+}
+.hero .primary {
+  background: #d9f59a;
+  color: #13392d;
+}
+p,
+article,
+footer {
+  margin: 14px 0;
+}
+article {
+  border-left: 4px solid #78a56c;
+  padding-left: 12px;
+}
+.tag,
+small,
+footer {
+  font-size: 14px;
+  font-weight: 550;
+}
+.tag {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #315f71;
+}
+summary {
+  padding: 12px 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+label {
+  font-size: 15px;
+  text-transform: capitalize;
+}
+input,
+select {
+  font-size: 16px;
+}
+.weather {
+  background: #def1fa;
+}
+aside {
+  background: #ffe5b0;
+}
+a {
+  text-decoration: underline;
+}
+.welcome {
+  max-width: 480px;
+  margin: 30px auto;
+}
+small {
+  display: block;
+  text-align: center;
+  margin-bottom: 22px;
+}

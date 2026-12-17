@@ -1,0 +1,39 @@
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  Origin:
+    Type: String
+    Default: http://localhost:5173
+Resources:
+  Plans:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: pk, AttributeType: S}]
+      KeySchema: [{AttributeName: pk, KeyType: HASH}]
+  Planner:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: main.handler
+      Timeout: 15
+      MemorySize: 512
+      Environment:
+        Variables:
+          TABLE: !Ref Plans
+          ORIGIN: !Ref Origin
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt Plans.Arn
+      Events:
+        Routes:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+Outputs:
+  Endpoint:
+    Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com

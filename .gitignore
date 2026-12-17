@@ -1,0 +1,13 @@
+.venv/
+.samcli/
+.aws-sam/
+.env*
+!.env.example
+*.db*
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+test-results/
+
+.DS_Store

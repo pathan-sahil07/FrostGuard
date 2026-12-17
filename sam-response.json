@@ -1,0 +1,10 @@
+{
+  "statusCode": 200,
+  "body": "{\"ids\":[\"B\",\"C\"],\"points\":140.0,\"value\":55000,\"baseline\":{\"ids\":[\"A\"],\"points\":120.0,\"value\":40000},\"minutes\":30,\"spare\":0,\"left\":0,\"schedule\":[{\"id\":\"B\",\"name\":\"Bed B\",\"crop\":\"Chilli\",\"stage\":\"Seedling\",\"risk\":\"high\",\"priority\":1,\"sheets\":2,\"minutes\":15,\"value\":30000,\"threshold\":null,\"start\":1797505200,\"end\":1797506100,\"latest\":1797505200,\"points\":90.0},{\"id\":\"C\",\"name\":\"Bed C\",\"crop\":\"Brinjal\",\"stage\":\"Seedling\",\"risk\":\"medium\",\"priority\":1,\"sheets\":2,\"minutes\":15,\"value\":25000,\"threshold\":null,\"start\":1797506100,\"end\":1797507000,\"latest\":1797506100,\"points\":50.0}],\"excluded\":{\"A\":\"Another combination wins on points or tie-breaks\",\"D\":\"Another combination wins on points or tie-breaks\"}}",
+  "headers": {
+    "content-length": "697",
+    "content-type": "application/json",
+    "vary": "Origin"
+  },
+  "isBase64Encoded": false
+}
