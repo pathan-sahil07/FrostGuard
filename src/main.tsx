@@ -71,7 +71,7 @@ function Schedule({ r, p }: { r: Result; p: Plan }) {
         </article>
       ))}
       <p>
-        {r.spare} min spare · {r.left} sheets left
+        {r.spare} min spare · {r.left} {r.left === 1 ? "sheet" : "sheets"} left
       </p>
       {Object.entries(r.excluded).map(([id, why]) => (
         <p key={id}>
