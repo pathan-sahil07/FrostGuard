@@ -11,3 +11,5 @@ __pycache__/
 test-results/
 
 .DS_Store
+.record/
+/FrostGuard-demo.mp4

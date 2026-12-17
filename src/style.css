@@ -136,3 +136,60 @@ small {
   text-align: center;
   margin-bottom: 22px;
 }
+.timing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #235545;
+  border-radius: 14px;
+  padding: 12px;
+  gap: 8px;
+}
+.timing strong {
+  display: block;
+  font-size: clamp(17px, 5vw, 23px);
+  font-variant-numeric: tabular-nums;
+}
+.timing small {
+  margin: 0;
+  text-align: left;
+  color: #d5e9d9;
+  font-size: 13px;
+}
+.urgent {
+  color: #ffdfa3;
+  font-size: 15px;
+  margin-top: 10px;
+}
+.hero h1 {
+  margin-top: 0;
+}
+.hero p {
+  font-size: 16px;
+}
+.hero button {
+  padding-inline: 6px;
+}
+:focus-visible {
+  outline: 3px solid #2180c4;
+  outline-offset: 3px;
+}
+input[type="datetime-local"] {
+  max-width: 100%;
+}
+@media (max-width: 400px) {
+  main {
+    padding: 12px;
+  }
+  section {
+    padding: 14px;
+  }
+  .fields {
+    font-size: 14px;
+  }
+  header {
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+}

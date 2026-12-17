@@ -78,3 +78,9 @@ The direct Documents mount timed out here. The helper copies just the built Lamb
 ## License
 
 FrostGuard is licensed under the [MIT License](LICENSE).
+
+## Final local checks · 17 December 2026
+
+See [submission text](SUBMISSION.md) and [demo guide](DEMO.md). Six Python tests, two Chrome tests, TypeScript, ESLint and the production build passed. A separate live forecast check at 28, 77 returned hourly readings in Chrome. Tests use mocked weather for repeatability. When server time changes a recommendation during work, open “Finished a different bed?” to record the bed actually covered.
+
+The latest local SAM capture used request 88171ca2-a4ac-4280-b60c-7d54aa778789 and reproduced the same HTTP 200 result. The narrated 2:45 local video uses captured screens and excerpts of the command output. Keep the video private until reviewed. No cloud services were deployed.

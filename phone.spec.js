@@ -6,6 +6,7 @@ test("phone drill and live fallback", async ({ page: p, context }) => {
   await p.goto("http://localhost:5173");
   await click("Try a frost");
   await see("Cover Chilli next");
+  await expect(p.locator(".hero")).toContainText(/Start by4:30/i);
   expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );
@@ -69,4 +70,27 @@ test("phone drill and live fallback", async ({ page: p, context }) => {
   await see("minimum 1°C");
   await click("Bed done");
   await see("All beds covered");
+});
+
+test("record a completed bed after the remaining time runs out", async ({
+  page: p,
+}) => {
+  await p.goto("http://localhost:5173");
+  await p.getByText("Plan my nursery").click();
+  for (const [label, value] of [
+    ["crop", "Pea"],
+    ["stage", "Young"],
+    ["Value ₹", "5000"],
+    ["Crew min", "10"],
+    ["Buffer min", "120"],
+  ]) {
+    await p.getByLabel(label).fill(value);
+  }
+  await p.getByText("Preview plan").click();
+  await p.getByText("Confirm nursery plan").click();
+  await expect(p.getByText("No bed fits")).toBeVisible();
+  await p.getByText("Finished a different bed?").click();
+  await p.getByText("Mark Bed A").click();
+  await expect(p.getByText("All beds covered")).toBeVisible();
+  await expect(p.locator(".hero")).toContainText("3 unused");
 });

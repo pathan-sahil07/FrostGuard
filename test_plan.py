@@ -116,3 +116,17 @@ def test_live_time(monkeypatch):
     p["deadline"] = int(time.time()) - 10
     p["now"] = 0
     assert preview(Plan(**p))["minutes"] == 0
+
+
+def test_twelve_beds_and_fractional_points():
+    p = drill()
+    p["beds"] = [
+        dict(p["beds"][0], id=i, value=1001, sheets=1, minutes=2)
+        for i in "LKJIHGFEDCBA"
+    ]
+    p.update(sheets=12, buffer=6)
+    result = solve(p, p["now"])
+    assert result["points"] == 36.036
+    assert result["ids"] == list("ABCDEFGHIJKL")
+    assert result["spare"] == 0
+    assert solve(p, p["now"] + 1)["ids"] == list("ABCDEFGHIJK")

@@ -131,7 +131,7 @@ function App() {
     r = s?.result,
     b = r?.schedule[0];
   const lastTap = React.useRef({ kind: "", at: 0 });
-  function event(kind: string, plan?: Plan) {
+  function event(kind: string, plan?: Plan, bed = b?.id) {
     const at = performance.now();
     if (
       kind !== "apply" &&
@@ -144,7 +144,7 @@ function App() {
       kind,
       version: s?.version,
       id: crypto.randomUUID(),
-      bed: b?.id,
+      bed,
       plan,
     });
   }
@@ -206,7 +206,7 @@ function App() {
               {p.demo ? "Simulated frost drill" : "Live · server time"} ·{" "}
               {time(p.now)} IST · v{s.version}
             </div>
-            <section className="hero">
+            <section className="hero" aria-live="polite">
               <h1>
                 {b
                   ? "Cover " + b.crop + " next"
@@ -214,11 +214,39 @@ function App() {
                     ? "All beds covered"
                     : "No bed fits"}
               </h1>
+              {!b && p.done.length < p.beds.length && (
+                <p>
+                  {!p.sheets
+                    ? "No usable sheets remain. Add a sheet to recalculate."
+                    : !r.minutes
+                      ? "No work time remains. Check the deadline and buffer."
+                      : "Each remaining bed needs more sheets or time. See the reasons below."}
+                </p>
+              )}
               {b && (
                 <>
                   <p>
-                    {b.name} · Finish {time(b.end)} · {b.sheets} sheets
+                    {b.name} · {b.minutes} min · {b.sheets}{" "}
+                    {b.sheets === 1 ? "sheet" : "sheets"}
                   </p>
+                  <div className="timing">
+                    <div>
+                      <small>Start by</small>
+                      <strong>{time(b.latest)}</strong>
+                    </div>
+                    <div>
+                      <small>Planned finish</small>
+                      <strong>{time(b.end)}</strong>
+                    </div>
+                  </div>
+                  {b.start > p.now && (
+                    <p>Scheduled start · {stamp(b.start).replace("T", " ")}</p>
+                  )}
+                  {r.spare === 0 && (
+                    <div className="urgent">
+                      No spare minutes. Any delay changes this plan.
+                    </div>
+                  )}
                   <details>
                     <summary>Why?</summary>
                     {money(b.value)} ÷ 1,000 ×{" "}
@@ -249,6 +277,21 @@ function App() {
                 <button onClick={() => event("add")}>Sheet added</button>
               </div>
             </section>
+            {p.done.length > 0 &&
+              Object.entries(r.excluded)
+                .filter(([id]) =>
+                  p.beds.some(
+                    (x) =>
+                      x.id === id &&
+                      x.sheets <= p.sheets &&
+                      x.minutes > r.minutes,
+                  ),
+                )
+                .map(([id, reason]) => (
+                  <aside key={id}>
+                    {p.beds.find((x) => x.id === id)?.crop} {reason}.
+                  </aside>
+                ))}
             {p.done.length > 0 && (
               <p>
                 ✓ Covered ·{" "}
@@ -257,6 +300,37 @@ function App() {
                   .join(", ")}
               </p>
             )}
+            {!p.demo &&
+              (p.start || 0) <= p.now &&
+              p.beds.some(
+                (x) =>
+                  !p.done.includes(x.id) &&
+                  x.id !== b?.id &&
+                  x.sheets <= p.sheets,
+              ) && (
+                <details>
+                  <summary>Finished a different bed?</summary>
+                  <p>
+                    If the recommendation changed while you worked, record the
+                    bed you actually covered. This consumes its sheets.
+                  </p>
+                  {p.beds
+                    .filter(
+                      (x) =>
+                        !p.done.includes(x.id) &&
+                        x.id !== b?.id &&
+                        x.sheets <= p.sheets,
+                    )
+                    .map((x) => (
+                      <button
+                        key={x.id}
+                        onClick={() => event("done", undefined, x.id)}
+                      >
+                        Mark {x.name} · {x.crop} done ({x.sheets} sheets)
+                      </button>
+                    ))}
+                </details>
+              )}
             <button onClick={() => edit(structuredClone(p))}>
               What if? · Edit inputs
             </button>
@@ -460,7 +534,12 @@ function Editor({
           Changing crew size clears unfinished durations. Estimate each again
           for the whole team.
         </p>
+        {s && <button className="primary">Preview plan</button>}
         <h2>Vulnerability weights</h2>
+        <p>
+          Points = value in ₹ ÷ 1,000 × weight × priority. Higher points give a
+          bed more importance.
+        </p>
         <div className="fields">
           {Object.entries(d.weights).map(([k, v]) => (
             <React.Fragment key={k}>
@@ -671,9 +750,14 @@ function Weather({ p }: { p: Plan }) {
             </label>
           ))}
         </div>
-        <button>Check forecast</button>
+        <button disabled={status === "Checking forecast…"}>
+          Check forecast
+        </button>
       </form>
-      {status}
+      <div role="status">{status}</div>
+      {data && !hours.length && (
+        <aside>No upcoming readings. Refresh or use a local warning.</aside>
+      )}
       {data && hours.length > 0 && (
         <>
           <p>
