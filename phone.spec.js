@@ -94,3 +94,37 @@ test("record a completed bed after the remaining time runs out", async ({
   await expect(p.getByText("All beds covered")).toBeVisible();
   await expect(p.locator(".hero")).toContainText("3 unused");
 });
+
+test("saved bed editor stays compact and reopens for duration changes", async ({
+  page: p,
+}) => {
+  await p.goto("http://localhost:5173");
+  await p.getByText("Try a frost drill").click();
+  await p.getByRole("button", { name: /What if/ }).click();
+  await expect(p.locator(".bed[open]")).toHaveCount(0);
+  for (const width of [320, 360, 375, 600, 601]) {
+    await p.setViewportSize({ width, height: 800 });
+    expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(
+      width,
+    );
+  }
+  await p.setViewportSize({ width: 360, height: 800 });
+  console.log(
+    "360px editor height",
+    await p.evaluate(() => document.documentElement.scrollHeight),
+  );
+  await p.getByLabel("Crew size").fill("3");
+  await p.getByRole("button", { name: "Preview plan" }).first().click();
+  await expect(p.getByLabel("Crew min").first()).toBeVisible();
+  for (const [i, minutes] of [25, 15, 15, 10].entries()) {
+    const bed = p.locator(".bed").nth(i);
+    if (!(await bed.getByLabel("Crew min").isVisible()))
+      await bed.locator("summary").click();
+    await bed.getByLabel("Crew min").fill(String(minutes));
+  }
+  await p.getByLabel("Unused sheets").fill("5");
+  await p.getByRole("button", { name: "Preview plan" }).first().click();
+  await expect(p.locator("#comparison")).toContainText("1 sheet left");
+  await p.getByText("Apply changes").click();
+  await expect(p.locator(".hero")).toContainText("3 workers");
+});

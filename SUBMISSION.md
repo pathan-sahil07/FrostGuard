@@ -18,7 +18,7 @@ The fictional drill demonstrates three decisions.
 
 We used AWS SAM CLI and Docker to invoke the Python 3.12 Lambda handler locally. An API Gateway event passes through Mangum and FastAPI to the same stateless preview used by the app. It returned HTTP 200 with B and C, 140 points and ₹55,000. Run the commands in README.md to reproduce the result. The interactive demo uses React, TypeScript, Tailwind and SQLite. The SAM template and Amplify settings describe a future hosted version. Cloud deployment and DynamoDB operations remain unverified.
 
-Six Python tests and two Chrome tests passed, including a 360 px viewport, conflicting updates in two tabs, a double tap, reload after a tear and weather failure. We also checked live hourly forecast retrieval using example coordinates. This is a software demonstration with synthetic nursery inputs. No field validation or savings measurements are claimed.
+Six Python tests and three Chrome tests passed, including a 360 px viewport, conflicting updates in two tabs, a double tap, reload after a tear, editing crew durations in collapsible beds and weather failure. We also checked live hourly forecast retrieval using example coordinates. This is a software demonstration with synthetic nursery inputs. No field validation or savings measurements are claimed.
 
 ## Limits and credits
 

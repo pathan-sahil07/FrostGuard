@@ -67,7 +67,8 @@ function Schedule({ r, p }: { r: Result; p: Plan }) {
           <br />
           {time(b.start)} – {time(b.end)}
           <br />
-          Start by {time(b.latest)} · {b.sheets} sheets
+          Start by {time(b.latest)} · {b.sheets}{" "}
+          {b.sheets === 1 ? "sheet" : "sheets"}
         </article>
       ))}
       <p>
@@ -80,9 +81,11 @@ function Schedule({ r, p }: { r: Result; p: Plan }) {
       ))}
       <details>
         <summary>Highest value first · {r.baseline.points} pts</summary>
-        {r.baseline.ids.join(" → ") || "None"} · {money(r.baseline.value)}.
-        Takes each fitting bed in value order. Ignores vulnerability, priority
-        and better combinations.
+        {r.baseline.ids
+          .map((id) => p.beds.find((b) => b.id === id)?.crop)
+          .join(" → ") || "None"}{" "}
+        · {money(r.baseline.value)}. Takes each fitting bed in value order.
+        Ignores vulnerability, priority and better combinations.
       </details>
     </section>
   );
@@ -265,7 +268,8 @@ function App() {
                 </>
               )}
               <p>
-                {p.sheets} unused sheets · {r.minutes} min available
+                {p.sheets} unused {p.sheets === 1 ? "sheet" : "sheets"} ·{" "}
+                {r.minutes} min available
                 <br />
                 {p.crew} workers · Due {stamp(p.deadline).slice(5, 10)}{" "}
                 {time(p.deadline)} · {p.buffer} min buffer
@@ -478,6 +482,10 @@ function Editor({
   }
   return (
     <form
+      onInvalidCapture={(e) => {
+        const bed = (e.target as HTMLElement).closest("details");
+        if (bed) bed.open = true;
+      }}
       onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -540,7 +548,7 @@ function Editor({
           Points = value in ₹ ÷ 1,000 × weight × priority. Higher points give a
           bed more importance.
         </p>
-        <div className="fields">
+        <div className="fields weights">
           {Object.entries(d.weights).map(([k, v]) => (
             <React.Fragment key={k}>
               {num(
@@ -559,10 +567,27 @@ function Editor({
         const change = (x: Partial<Bed>) =>
           patch({ beds: d.beds.map((a) => (a === b ? { ...b, ...x } : a)) });
         return (
-          <section key={b.id}>
-            <h2>
-              {b.id} · {b.name}
-            </h2>
+          <details
+            key={b.id}
+            className="bed"
+            open={
+              (s?.plan.crew !== d.crew && !d.done.includes(b.id)) ||
+              !s?.plan.beds.some((previous) => previous.id === b.id)
+            }
+          >
+            <summary>
+              {b.name || "Bed " + b.id} · {b.crop || "New crop"}
+              <span>
+                {d.done.includes(b.id)
+                  ? "Covered"
+                  : b.minutes > 0
+                    ? b.minutes +
+                      " min · " +
+                      b.sheets +
+                      (b.sheets === 1 ? " sheet" : " sheets")
+                    : "Enter crew minutes"}
+              </span>
+            </summary>
             <fieldset disabled={d.done.includes(b.id)} className="fields">
               {(["name", "crop", "stage"] as const).map((k) => (
                 <label key={k}>
@@ -622,7 +647,7 @@ function Editor({
                 Remove {b.id}
               </button>
             </fieldset>
-          </section>
+          </details>
         );
       })}
       <button
@@ -655,6 +680,10 @@ function Editor({
             )}
             <div>
               <h2>Simulation</h2>
+              <p>
+                {d.sheets} unused {d.sheets === 1 ? "sheet" : "sheets"} ·{" "}
+                {preview.minutes} min available
+              </p>
               <Schedule p={d} r={preview} />
             </div>
           </div>

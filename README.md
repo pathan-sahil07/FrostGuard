@@ -79,8 +79,8 @@ The direct Documents mount timed out here. The helper copies just the built Lamb
 
 FrostGuard is licensed under the [MIT License](LICENSE).
 
-## Final local checks · 17 December 2026
+## Final local checks · 18 December 2026
 
-See [submission text](SUBMISSION.md) and [demo guide](DEMO.md). Six Python tests, two Chrome tests, TypeScript, ESLint and the production build passed. A separate live forecast check at 28, 77 returned hourly readings in Chrome. Tests use mocked weather for repeatability. When server time changes a recommendation during work, open “Finished a different bed?” to record the bed actually covered.
+See [submission text](SUBMISSION.md) and [demo guide](DEMO.md). Six Python tests, three Chrome tests, TypeScript, ESLint and the production build passed. A separate live forecast check at 28, 77 returned hourly readings in Chrome. Tests use mocked weather for repeatability. When server time changes a recommendation during work, open “Finished a different bed?” to record the bed actually covered.
 
-The latest local SAM capture used request 88171ca2-a4ac-4280-b60c-7d54aa778789 and reproduced the same HTTP 200 result. The narrated 2:45 local video uses captured screens and excerpts of the command output. Keep the video private until reviewed. No cloud services were deployed.
+The latest local SAM capture used request 71e71bcd-4db5-4aca-ba94-ccf65c9adf69 and reproduced the same HTTP 200 result. At 2:12 the narrated local demo shows the SAM command and selected lines captured from its execution. The command uses jq to display the HTTP status, bed IDs, points and value. The edited recording compresses waiting time. Keep the video private until reviewed. No cloud services were deployed.

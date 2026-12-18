@@ -1,8 +1,12 @@
-
 @import "tailwindcss";
 
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   color: #163e32;
   background: #f7f5ea;
   font-synthesis: none;
@@ -20,7 +24,9 @@ body {
   min-width: 320px;
   background: #f7f5ea;
   color: #163e32;
-  font: 17px/1.5 system-ui, sans-serif;
+  font:
+    17px/1.5 system-ui,
+    sans-serif;
 }
 
 main {
@@ -105,7 +111,9 @@ summary {
 }
 
 button {
-  transition: background 160ms ease, transform 160ms ease;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
 }
 
 button:hover {
@@ -295,8 +303,10 @@ footer {
   }
 
   .fields {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 6px 10px;
+  }
+  .bed label:nth-child(-n + 3) {
+    grid-column: 1 / -1;
   }
 
   .timing {
@@ -330,10 +340,6 @@ footer {
   h2 {
     font-size: 21px;
   }
-
-  .timing {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -342,5 +348,34 @@ footer {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.bed {
+  background: #fffef8;
+  border: 1px solid #c3d2c4;
+  border-radius: 16px;
+  padding: 0 14px;
+  margin: 12px 0;
+}
+.bed summary span {
+  display: block;
+  margin-left: 1.2em;
+  font-size: 15px;
+  font-weight: 500;
+}
+.bed[open] summary {
+  border-bottom: 1px solid #ccd5c7;
+  margin-bottom: 12px;
+}
+.fields.weights {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 339px) {
+  .fields:not(.weights) {
+    grid-template-columns: 1fr;
+  }
+  .timing {
+    grid-template-columns: 1fr;
   }
 }
