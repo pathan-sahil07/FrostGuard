@@ -1,5 +1,7 @@
 # FrostGuard — A cover plan before frost
 
+[Demo video](https://youtu.be/8IS3OFzNE8E) · [GitHub repository](https://github.com/pathan-sahil07/FrostGuard)
+
 **Koding Hub · Pathan Sahil and Buthamekala Bhumika · AWS Winter Hacks 2026**
 
 At 4:30 pm a vegetable nursery crew has four sheets and thirty minutes to cover four beds. The highest-value bed takes twenty-five minutes. If they cover it first, they cannot finish a second bed. FrostGuard tells the crew what to cover next, when they must begin and what to do if a sheet tears.

@@ -3,7 +3,7 @@ test.use({ channel: "chrome", viewport: { width: 360, height: 800 } });
 test("phone drill and live fallback", async ({ page: p, context }) => {
   const click = (t) => p.getByRole("button", { name: t }).first().click();
   const see = (t) => expect(p.locator("body")).toContainText(t);
-  await p.goto("http://localhost:5173");
+  await p.goto("http://localhost:5174");
   await click("Try a frost");
   await see("Cover Chilli next");
   await expect(p.locator(".hero")).toContainText(/Start by4:30/i);
@@ -75,7 +75,7 @@ test("phone drill and live fallback", async ({ page: p, context }) => {
 test("record a completed bed after the remaining time runs out", async ({
   page: p,
 }) => {
-  await p.goto("http://localhost:5173");
+  await p.goto("http://localhost:5174");
   await p.getByText("Plan my nursery").click();
   for (const [label, value] of [
     ["crop", "Pea"],
@@ -98,7 +98,7 @@ test("record a completed bed after the remaining time runs out", async ({
 test("saved bed editor stays compact and reopens for duration changes", async ({
   page: p,
 }) => {
-  await p.goto("http://localhost:5173");
+  await p.goto("http://localhost:5174");
   await p.getByText("Try a frost drill").click();
   await p.getByRole("button", { name: /What if/ }).click();
   await expect(p.locator(".bed[open]")).toHaveCount(0);

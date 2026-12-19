@@ -1,5 +1,7 @@
 # FrostGuard · Koding Hub
 
+[Watch the demo on YouTube](https://youtu.be/8IS3OFzNE8E) · [Submission writeup](SUBMISSION.md)
+
 AWS Winter Hacks 2026. Proposed ownership for review — Pathan Sahil takes the optimizer, API and AWS setup. Buthamekala Bhumika takes phone UX, usability testing and demo production. These are suggested responsibilities.
 
 ## macOS
@@ -13,7 +15,7 @@ npm ci
 .venv/bin/python -m uvicorn api.main:app --port 8741
 ```
 
-In a second terminal in this folder run `npm run dev`. Open http://localhost:5173 and try the drill. Both servers must stay up. No cloud credentials or forecast connection needed. Stop each with Control-C. Reset forgets the tab token and leaves the old database record intact. Use fictional inputs only for public demos. DB and ORIGIN are shell variables, Vite reads VITE_API_URL from .env. Leave TABLE unset locally.
+In a second terminal in this folder run `npm run dev`. The default frontend port is 5174 and the API port is 8741. Open http://localhost:5174 and try the drill. Both servers must stay up. No cloud credentials or forecast connection needed. Stop each with Control-C. Reset forgets the tab token and leaves the old database record intact. Use fictional inputs only for public demos. DB and ORIGIN are shell variables, Vite reads VITE_API_URL from .env. Leave TABLE unset locally.
 
 ```sh
 .venv/bin/python -m pytest -q
